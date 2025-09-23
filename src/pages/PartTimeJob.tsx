@@ -16,21 +16,123 @@ const PartTimeJob = () => {
   const [formData, setFormData] = useState({
     fullName: "",
     mobileNumber: "",
+    state: "telangana",
     city: "hyderabad",
     area: ""
   });
 
-  const areas = [
-    { value: "madhapur", label: "Madhapur" },
-    { value: "hitech-city", label: "Hitech City" },
-    { value: "gachibowli", label: "Gachibowli" },
-    { value: "kondapur", label: "Kondapur" }
+  const states = [
+    { value: "andhra-pradesh", label: "Andhra Pradesh" },
+    { value: "telangana", label: "Telangana" }
   ];
+
+  const citiesByState = {
+    "andhra-pradesh": [
+      { value: "amaravati", label: "Amaravati" },
+      { value: "anantapur", label: "Anantapur" },
+      { value: "chittoor", label: "Chittoor" },
+      { value: "eluru", label: "Eluru" },
+      { value: "guntur", label: "Guntur" },
+      { value: "kadapa", label: "Kadapa" },
+      { value: "kakinada", label: "Kakinada" },
+      { value: "kurnool", label: "Kurnool" },
+      { value: "machilipatnam", label: "Machilipatnam" },
+      { value: "nellore", label: "Nellore" },
+      { value: "rajahmundry", label: "Rajahmundry" },
+      { value: "srikakulam", label: "Srikakulam" },
+      { value: "tenali", label: "Tenali" },
+      { value: "tirupati", label: "Tirupati" },
+      { value: "vijayawada", label: "Vijayawada" },
+      { value: "visakhapatnam", label: "Visakhapatnam" },
+      { value: "vizianagaram", label: "Vizianagaram" }
+    ],
+    "telangana": [
+      { value: "adilabad", label: "Adilabad" },
+      { value: "hyderabad", label: "Hyderabad" },
+      { value: "jagtial", label: "Jagtial" },
+      { value: "karimnagar", label: "Karimnagar" },
+      { value: "khammam", label: "Khammam" },
+      { value: "mahabubnagar", label: "Mahabubnagar" },
+      { value: "mancherial", label: "Mancherial" },
+      { value: "nalgonda", label: "Nalgonda" },
+      { value: "nizamabad", label: "Nizamabad" },
+      { value: "ramagundam", label: "Ramagundam" },
+      { value: "siddipet", label: "Siddipet" },
+      { value: "warangal", label: "Warangal" }
+    ]
+  };
+
+  const areasByCity = {
+    "hyderabad": [
+      { value: "abids-road", label: "Abids Road" },
+      { value: "adarsh-nagar", label: "Adarsh Nagar" },
+      { value: "amberpet", label: "Amberpet" },
+      { value: "ameerpet", label: "Ameerpet" },
+      { value: "asif-nagar", label: "Asif Nagar" },
+      { value: "attapur", label: "Attapur" },
+      { value: "banjara-hills", label: "Banjara Hills" },
+      { value: "barkatpura", label: "Barkatpura" },
+      { value: "basheerbagh", label: "Basheerbagh" },
+      { value: "chanda-nagar", label: "Chanda Nagar" },
+      { value: "charminar", label: "Charminar / Old City" },
+      { value: "cherlapally", label: "Cherlapally" },
+      { value: "dilsukhnagar", label: "Dilsukhnagar" },
+      { value: "gachibowli", label: "Gachibowli" },
+      { value: "habsiguda", label: "Habsiguda" },
+      { value: "hitech-city", label: "Hi-Tech City" },
+      { value: "jubilee-hills", label: "Jubilee Hills" },
+      { value: "kukatpally", label: "Kukatpally" },
+      { value: "lb-nagar", label: "LB Nagar" },
+      { value: "malakpet", label: "Malakpet" },
+      { value: "mallapur", label: "Mallapur" },
+      { value: "manikonda", label: "Manikonda" },
+      { value: "sainikpuri", label: "Sainikpuri" },
+      { value: "secunderabad", label: "Secunderabad" },
+      { value: "shamirpet", label: "Shamirpet" },
+      { value: "shamshabad", label: "Shamshabad" },
+      { value: "srinagar-colony", label: "Srinagar Colony" },
+      { value: "uppal", label: "Uppal (Uppal Kalan)" }
+    ],
+    // For other cities, we'll add basic areas - can be expanded later
+    "visakhapatnam": [
+      { value: "mvp-colony", label: "MVP Colony" },
+      { value: "gajuwaka", label: "Gajuwaka" },
+      { value: "madhurawada", label: "Madhurawada" },
+      { value: "dwaraka-nagar", label: "Dwaraka Nagar" }
+    ],
+    "vijayawada": [
+      { value: "benz-circle", label: "Benz Circle" },
+      { value: "mg-road", label: "MG Road" },
+      { value: "governorpet", label: "Governorpet" },
+      { value: "patamata", label: "Patamata" }
+    ],
+    "guntur": [
+      { value: "brodipet", label: "Brodipet" },
+      { value: "kothapet", label: "Kothapet" },
+      { value: "arundelpet", label: "Arundelpet" },
+      { value: "lakshmipuram", label: "Lakshmipuram" }
+    ],
+    "warangal": [
+      { value: "hanamkonda", label: "Hanamkonda" },
+      { value: "kazipet", label: "Kazipet" },
+      { value: "subedari", label: "Subedari" },
+      { value: "station-road", label: "Station Road" }
+    ],
+    "nizamabad": [
+      { value: "clock-tower", label: "Clock Tower" },
+      { value: "bank-street", label: "Bank Street" },
+      { value: "railway-station", label: "Railway Station Area" },
+      { value: "collectorate", label: "Collectorate" }
+    ]
+  };
+
+  const availableCities = citiesByState[formData.state as keyof typeof citiesByState] || [];
+  const availableAreas = areasByCity[formData.city as keyof typeof areasByCity] || [];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!formData.fullName || !formData.mobileNumber || !formData.area) {
+    if (!formData.fullName || !formData.mobileNumber || !formData.state || !formData.city || !formData.area) {
       toast({
         title: "Missing Information",
         description: "Please fill all required fields.",
@@ -45,6 +147,7 @@ const PartTimeJob = () => {
         .insert({
           full_name: formData.fullName,
           mobile_number: formData.mobileNumber,
+          state: formData.state,
           city: formData.city,
           area: formData.area
         });
@@ -68,7 +171,8 @@ const PartTimeJob = () => {
       setFormData({
         fullName: "",
         mobileNumber: "",
-        city: "hyderabad",
+        state: "telangana",
+        city: "hyderabad", 
         area: ""
       });
     } catch (error) {
@@ -82,10 +186,22 @@ const PartTimeJob = () => {
   };
 
   const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({
-      ...prev,
-      [field]: value
-    }));
+    setFormData(prev => {
+      const updated = {
+        ...prev,
+        [field]: value
+      };
+
+      // Reset dependent fields when parent changes
+      if (field === "state") {
+        updated.city = "";
+        updated.area = "";
+      } else if (field === "city") {
+        updated.area = "";
+      }
+
+      return updated;
+    });
   };
 
   return (
@@ -174,17 +290,49 @@ const PartTimeJob = () => {
                   <div className="space-y-2">
                     <Label className="flex items-center gap-2 text-foreground">
                       <MapPin className="h-4 w-4" />
-                      City
+                      State *
                     </Label>
-                    <Select value={formData.city} disabled>
+                    <Select 
+                      value={formData.state} 
+                      onValueChange={(value) => handleInputChange("state", value)}
+                    >
                       <SelectTrigger className="bg-background border-border">
-                        <SelectValue />
+                        <SelectValue placeholder="Select your state" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="hyderabad">Hyderabad</SelectItem>
+                        {states.map(state => (
+                          <SelectItem key={state.value} value={state.value}>
+                            {state.label}
+                          </SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
-                    <p className="text-sm text-muted-foreground">Currently hiring in Hyderabad only</p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label className="flex items-center gap-2 text-foreground">
+                      <MapPin className="h-4 w-4" />
+                      City *
+                    </Label>
+                    <Select 
+                      value={formData.city} 
+                      onValueChange={(value) => handleInputChange("city", value)}
+                      disabled={!formData.state}
+                    >
+                      <SelectTrigger className="bg-background border-border">
+                        <SelectValue placeholder="Select your city" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {availableCities.map(city => (
+                          <SelectItem key={city.value} value={city.value}>
+                            {city.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    {!formData.state && (
+                      <p className="text-sm text-muted-foreground">Please select a state first</p>
+                    )}
                   </div>
 
                   <div className="space-y-2">
@@ -195,18 +343,25 @@ const PartTimeJob = () => {
                     <Select 
                       value={formData.area} 
                       onValueChange={(value) => handleInputChange("area", value)}
+                      disabled={!formData.city}
                     >
                       <SelectTrigger className="bg-background border-border">
                         <SelectValue placeholder="Select your preferred area" />
                       </SelectTrigger>
                       <SelectContent>
-                        {areas.map(area => (
+                        {availableAreas.map(area => (
                           <SelectItem key={area.value} value={area.value}>
                             {area.label}
                           </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
+                    {!formData.city && (
+                      <p className="text-sm text-muted-foreground">Please select a city first</p>
+                    )}
+                    {formData.city && availableAreas.length === 0 && (
+                      <p className="text-sm text-muted-foreground">No areas available for selected city</p>
+                    )}
                   </div>
 
                   <Button type="submit" variant="hero" size="lg" className="w-full text-lg py-6">
