@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowLeft, MapPin, Phone, User, Briefcase } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
 const PartTimeJob = () => {
   const navigate = useNavigate();
@@ -26,7 +27,7 @@ const PartTimeJob = () => {
     { value: "kondapur", label: "Kondapur" }
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!formData.fullName || !formData.mobileNumber || !formData.area) {
@@ -38,14 +39,46 @@ const PartTimeJob = () => {
       return;
     }
 
-    // For now, just show success message
-    // Once Supabase is connected, this will save to database
-    toast({
-      title: "Application Submitted!",
-      description: "We'll contact you soon regarding your application.",
-    });
-    
-    console.log("Form Data:", formData);
+    try {
+      const { error } = await supabase
+        .from('job_applications')
+        .insert({
+          full_name: formData.fullName,
+          mobile_number: formData.mobileNumber,
+          city: formData.city,
+          area: formData.area
+        });
+
+      if (error) {
+        console.error('Error saving job application:', error);
+        toast({
+          title: "Application Failed",
+          description: "There was an error submitting your application. Please try again.",
+          variant: "destructive"
+        });
+        return;
+      }
+
+      toast({
+        title: "Application Submitted!",
+        description: "We'll contact you soon regarding your application.",
+      });
+      
+      // Reset form
+      setFormData({
+        fullName: "",
+        mobileNumber: "",
+        city: "hyderabad",
+        area: ""
+      });
+    } catch (error) {
+      console.error('Unexpected error:', error);
+      toast({
+        title: "Application Failed",
+        description: "There was an unexpected error. Please try again.",
+        variant: "destructive"
+      });
+    }
   };
 
   const handleInputChange = (field: string, value: string) => {

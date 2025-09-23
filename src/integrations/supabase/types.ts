@@ -14,7 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      job_applications: {
+        Row: {
+          area: string
+          city: string
+          created_at: string
+          full_name: string
+          id: string
+          mobile_number: string
+          updated_at: string
+        }
+        Insert: {
+          area: string
+          city?: string
+          created_at?: string
+          full_name: string
+          id?: string
+          mobile_number: string
+          updated_at?: string
+        }
+        Update: {
+          area?: string
+          city?: string
+          created_at?: string
+          full_name?: string
+          id?: string
+          mobile_number?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
